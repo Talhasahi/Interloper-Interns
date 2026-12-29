@@ -1,7 +1,7 @@
 <x-layouts.course :title="'Lesson '.$lesson['number'].' · '.$lesson['title']" :modules="$modules" :lesson="$lesson" :completed="$completed">
     <div class="mx-auto grid max-w-6xl gap-6 xl:grid-cols-[minmax(0,1fr)_24rem]">
         <article class="rounded-3xl border border-slate-800 bg-slate-900 p-6 lg:p-8">
-            <p class="text-sm font-semibold text-sky-400">Lesson {{ $lesson['number'] }} of 20</p>
+            <p class="text-sm font-semibold text-sky-400">Lesson {{ $lesson['number'] }} of {{ $lessonCount }}</p>
             <h1 class="mt-2 text-3xl font-semibold text-white">{{ $lesson['title'] }}</h1>
             <p class="mt-3 rounded-xl bg-slate-800 px-4 py-3 text-sm text-amber-200">Try this: {{ $lesson['try_this'] }}</p>
 
@@ -44,8 +44,18 @@
                     <div class="mt-4"><livewire:labs.csv-import /></div>
                 @elseif ($lesson['lab'] === 'labs.listing-board')
                     <div class="mt-4"><livewire:labs.listing-board /></div>
+                @elseif ($lesson['lab'] === 'labs.volt-counter')
+                    <div class="mt-4"><livewire:labs.volt-counter /></div>
+                @elseif ($lesson['lab'] === 'labs.volt-catalog')
+                    <div class="mt-4"><livewire:labs.volt-catalog /></div>
+                @elseif ($lesson['lab'] === 'labs.volt-product-form')
+                    <div class="mt-4"><livewire:labs.volt-product-form /></div>
                 @else
-                    <p class="mt-3 text-sm text-slate-300">This lesson is explored in the project files and the labs page. Open <a class="text-sky-400 underline" href="{{ route('labs.index') }}">all labs</a> to practice the running app.</p>
+                    <p class="mt-3 text-sm text-slate-300">
+                        This lesson is explored in the project files and the labs page.
+                        Open <a class="text-sky-400 underline" href="{{ route('labs.index') }}">all labs</a>
+                        or the <a class="text-sky-400 underline" href="{{ route('volt-lab') }}">Volt lab page</a>.
+                    </p>
                 @endif
             </div>
         </aside>

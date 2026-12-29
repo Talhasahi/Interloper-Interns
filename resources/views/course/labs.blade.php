@@ -30,6 +30,21 @@
                 <h2 class="font-semibold text-white">Listing board</h2>
                 <div class="mt-4"><livewire:labs.listing-board /></div>
             </section>
+            <section class="rounded-3xl border border-slate-800 bg-slate-900 p-5">
+                <h2 class="font-semibold text-white">Volt counter</h2>
+                <div class="mt-4"><livewire:labs.volt-counter /></div>
+            </section>
+            <section class="rounded-3xl border border-slate-800 bg-slate-900 p-5">
+                <h2 class="font-semibold text-white">Volt product form</h2>
+                <div class="mt-4"><livewire:labs.volt-product-form /></div>
+            </section>
+            <section class="rounded-3xl border border-slate-800 bg-slate-900 p-5 xl:col-span-2">
+                <div class="flex items-center justify-between gap-3">
+                    <h2 class="font-semibold text-white">Volt catalog</h2>
+                    <a href="{{ route('volt-lab') }}" class="text-sm text-sky-400 underline">Open full Volt page</a>
+                </div>
+                <div class="mt-4"><livewire:labs.volt-catalog /></div>
+            </section>
         </div>
     </div>
 </x-layouts.course>

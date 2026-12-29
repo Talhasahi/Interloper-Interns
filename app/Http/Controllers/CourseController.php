@@ -40,6 +40,7 @@ final class CourseController extends Controller
             'previous' => $catalog->previous($lesson['number']),
             'next' => $catalog->next($lesson['number']),
             'completed' => session('completed_lessons', []),
+            'lessonCount' => count($catalog->lessons()),
         ]);
     }
 

@@ -48,6 +48,11 @@ final class CourseCatalog
                 'title' => 'Module 6 — Production Quality',
                 'lessons' => array_values(array_filter($lessons, fn (array $lesson): bool => $lesson['module'] === 6)),
             ],
+            [
+                'id' => 'volt',
+                'title' => 'Module 7 — Laravel Volt',
+                'lessons' => array_values(array_filter($lessons, fn (array $lesson): bool => $lesson['module'] === 7)),
+            ],
         ];
     }
 
@@ -77,6 +82,11 @@ final class CourseCatalog
             $this->lesson(18, 5, 'integrations', 'External marketplace and catalog integrations', 'lesson-18-marketplace-catalog-integrations.md', 'labs.listing-board', 'Publish a product and inspect the stored payload.'),
             $this->lesson(19, 5, 'sync-errors', 'Background sync, feeds, retries, and error handling', 'lesson-19-sync-feeds-retries-errors.md', 'labs.listing-board', 'Apply rules first so blocked products fail with a stored reason.'),
             $this->lesson(20, 6, 'testing', 'Testing, Livewire tests, and debugging', 'lesson-20-testing-debugging.md', null, 'Run php artisan test and read tests/Feature/CoursePagesTest.php.'),
+            $this->lesson(21, 7, 'volt-basics', 'Laravel Volt basics', 'lesson-21-volt-basics.md', 'labs.volt-counter', 'Click + in the Volt counter and watch the count change without a full reload.'),
+            $this->lesson(22, 7, 'volt-class-computed', 'Class-based Volt pages and computed data', 'lesson-22-volt-class-computed.md', 'labs.volt-catalog', 'Search the Volt catalog. The list comes from a computed method.'),
+            $this->lesson(23, 7, 'volt-routes-layouts', 'Volt routes, layouts, and full pages', 'lesson-23-volt-routes-layouts.md', null, 'Open /volt-lab and confirm it is a full Volt page with its own layout.'),
+            $this->lesson(24, 7, 'volt-forms-actions', 'Volt forms, validation, loading, and actions', 'lesson-24-volt-forms-actions.md', 'labs.volt-product-form', 'Submit the Volt form empty, then save a valid product.'),
+            $this->lesson(25, 7, 'volt-testing', 'Testing Volt components and reading a Volt codebase', 'lesson-25-volt-testing.md', 'labs.volt-catalog', 'Run php artisan test --filter=VoltLabsTest, then search the Volt catalog.'),
         ];
     }
 

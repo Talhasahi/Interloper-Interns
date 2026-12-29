@@ -21,7 +21,10 @@ final class CoursePagesTest extends TestCase
         $this->get('/')
             ->assertOk()
             ->assertSee('Interloper Interns Course')
-            ->assertSee('PHP 8 fundamentals and modern syntax');
+            ->assertSee('PHP 8 fundamentals and modern syntax')
+            ->assertSee('Laravel Volt basics')
+            ->assertSee('Module 1 — Foundations')
+            ->assertSee('Module 7 — Laravel Volt');
     }
 
     public function test_lesson_page_renders_markdown_and_lab(): void
