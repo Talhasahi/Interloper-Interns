@@ -1,0 +1,84 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+.lesson-body {
+    color: #cbd5e1;
+    line-height: 1.7;
+}
+
+.lesson-body h2,
+.lesson-body h3 {
+    color: #fff;
+    font-weight: 600;
+    margin-top: 1.75rem;
+    margin-bottom: 0.75rem;
+}
+
+.lesson-body h2 { font-size: 1.35rem; }
+.lesson-body h3 { font-size: 1.1rem; }
+
+.lesson-body p,
+.lesson-body ul,
+.lesson-body ol {
+    margin-bottom: 0.9rem;
+}
+
+.lesson-body ul,
+.lesson-body ol {
+    padding-left: 1.25rem;
+}
+
+.lesson-body ul { list-style: disc; }
+.lesson-body ol { list-style: decimal; }
+
+.lesson-body a { color: #38bdf8; text-decoration: underline; }
+
+.lesson-body code {
+    background: #020617;
+    border-radius: 0.35rem;
+    padding: 0.1rem 0.35rem;
+    font-size: 0.85em;
+    color: #fde68a;
+}
+
+.lesson-body pre {
+    background: #020617;
+    border: 1px solid #1e293b;
+    border-radius: 0.9rem;
+    padding: 1rem;
+    overflow-x: auto;
+    margin: 1rem 0 1.25rem;
+}
+
+.lesson-body pre code {
+    background: transparent;
+    padding: 0;
+    color: #e2e8f0;
+}
+
+.lesson-body table {
+    width: 100%;
+    margin: 1rem 0;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.lesson-body th,
+.lesson-body td {
+    border: 1px solid #334155;
+    padding: 0.5rem 0.7rem;
+    text-align: left;
+}
+
+.lesson-body blockquote {
+    border-left: 3px solid #38bdf8;
+    padding-left: 0.9rem;
+    color: #94a3b8;
+}
