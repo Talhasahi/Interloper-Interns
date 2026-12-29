@@ -62,20 +62,18 @@ declare(strict_types=1);
 
 namespace App\Actions;
 
+use App\DTOs\ProductData;
 use App\Models\Product;
 
 final class CreateProductAction
 {
-    /**
-     * @param  array{sku: string, title: string, price: float|int|string, quantity: int}  $data
-     */
-    public function handle(array $data): Product
+    public function handle(ProductData $data): Product
     {
         return Product::query()->create([
-            'sku' => $data['sku'],
-            'title' => $data['title'],
-            'price' => $data['price'],
-            'quantity' => $data['quantity'],
+            'sku' => $data->sku,
+            'title' => $data->title,
+            'price' => $data->price,
+            'quantity' => $data->quantity,
         ]);
     }
 }
@@ -153,6 +151,8 @@ Use a pipeline when one input must pass through ordered steps.
 
 ```php
 <?php
+
+use Illuminate\Pipeline\Pipeline;
 
 $payload = app(Pipeline::class)
     ->send($product)

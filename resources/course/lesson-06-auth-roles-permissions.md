@@ -12,6 +12,8 @@ Let users register and log in, then restrict pages and actions by role or permis
 
 A SaaS app is not one shared admin panel. Different people have different rights: owner, manager, staff. Authentication answers “who are you?” Authorization answers “what may you do?”
 
+> **Project lab boundary:** The tenant switcher on this lesson stores a selected store in the session. It has no login, roles, or permissions. Use it to see tenant-separated catalogs, then practice auth in a real Laravel starter kit.
+
 ## 1. Authentication vs authorization
 
 | Term | Question | Example |

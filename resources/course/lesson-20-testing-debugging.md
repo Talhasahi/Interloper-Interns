@@ -1,4 +1,4 @@
-# Lesson 20: Testing with Pest, Livewire Tests, and Debugging
+# Lesson 20: Testing, Livewire Tests, and Debugging
 
 **Module:** 6 — Production Quality  
 **Level:** Intermediate to Advanced  
@@ -6,16 +6,18 @@
 
 ## Goal
 
-Write Pest feature tests for the flows that can leak data, lose money, or break imports, and debug failures with a clear process.
+Write PHPUnit feature tests for the flows that can leak data, lose money, or break imports, and debug failures with a clear process.
 
 ## Why this lesson matters
 
 Manual clicking cannot prove tenant isolation, validation, or job retries. Tests can. Debugging is faster when you know where to look.
 
-## 1. Create a Pest test
+> **Companion app:** This course app uses PHPUnit class tests in `tests/Feature`. Many Laravel teams use Pest (`it()` / `expect()`). The ideas are the same: arrange data, act, assert, and keep the test.
+
+## 1. Create a PHPUnit test
 
 ```bash
-php artisan make:test ProductManagementTest --pest --no-interaction
+php artisan make:test ProductManagementTest --phpunit --no-interaction
 ```
 
 ```php
@@ -23,30 +25,40 @@ php artisan make:test ProductManagementTest --pest --no-interaction
 
 declare(strict_types=1);
 
+namespace Tests\Feature;
+
 use App\Models\Product;
 use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
 
-it('creates a product for an authenticated user', function () {
-    $user = User::factory()->create();
+final class ProductManagementTest extends TestCase
+{
+    use RefreshDatabase;
 
-    $this->actingAs($user)
-        ->post(route('products.store'), [
-            'sku' => 'ABC-100',
-            'title' => 'Wireless Mouse',
-            'price' => 24.99,
-            'quantity' => 5,
-        ])
-        ->assertRedirect(route('products.index'));
+    public function test_creates_a_product_for_an_authenticated_user(): void
+    {
+        $user = User::factory()->create();
 
-    expect(Product::query()->where('sku', 'ABC-100')->exists())->toBeTrue();
-});
+        $this->actingAs($user)
+            ->post(route('products.store'), [
+                'sku' => 'ABC-100',
+                'title' => 'Wireless Mouse',
+                'price' => 24.99,
+                'quantity' => 5,
+            ])
+            ->assertRedirect(route('products.index'));
+
+        $this->assertTrue(Product::query()->where('sku', 'ABC-100')->exists());
+    }
+}
 ```
 
 Run it:
 
 ```bash
 php artisan test tests/Feature/ProductManagementTest.php
-php artisan test --filter=creates
+php artisan test --filter=test_creates_a_product_for_an_authenticated_user
 ```
 
 ## 2. Test the unhappy paths
@@ -56,7 +68,8 @@ Happy path only is not enough.
 ```php
 <?php
 
-it('rejects a product without a sku', function () {
+public function test_rejects_a_product_without_a_sku(): void
+{
     $user = User::factory()->create();
 
     $this->actingAs($user)
@@ -66,16 +79,17 @@ it('rejects a product without a sku', function () {
             'quantity' => 5,
         ])
         ->assertSessionHasErrors('sku');
-});
+}
 
-it('forbids guests from creating products', function () {
+public function test_forbids_guests_from_creating_products(): void
+{
     $this->post(route('products.store'), [
         'sku' => 'ABC-100',
         'title' => 'Wireless Mouse',
         'price' => 24.99,
         'quantity' => 5,
     ])->assertRedirect(route('login'));
-});
+}
 ```
 
 Use specific assertions: `assertForbidden()`, `assertNotFound()`, `assertRedirect()`.
@@ -89,7 +103,8 @@ use App\Models\Product;
 use App\Models\Tenant;
 use App\Models\User;
 
-it('hides products that belong to another tenant', function () {
+public function test_hides_products_that_belong_to_another_tenant(): void
+{
     $tenantA = Tenant::factory()->create();
     $tenantB = Tenant::factory()->create();
 
@@ -103,7 +118,7 @@ it('hides products that belong to another tenant', function () {
     $this->actingAs($userA)
         ->get(route('products.show', $foreignProduct))
         ->assertNotFound();
-});
+}
 ```
 
 This is a required test in any multi-tenant app.
@@ -117,7 +132,8 @@ use App\Models\Product;
 use App\Models\User;
 use Livewire\Volt\Volt;
 
-it('searches products on the index page', function () {
+public function test_searches_products_on_the_index_page(): void
+{
     $user = User::factory()->create();
 
     Product::factory()->create([
@@ -135,7 +151,7 @@ it('searches products on the index page', function () {
         ->set('search', 'Mouse')
         ->assertSee('Wireless Mouse')
         ->assertDontSee('Keyboard');
-});
+}
 ```
 
 Also assert validation:
@@ -160,15 +176,17 @@ use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
 
-it('queues a publish job', function () {
+public function test_queues_a_publish_job(): void
+{
     Bus::fake();
 
     PublishListingJob::dispatch(1, 10);
 
     Bus::assertDispatched(PublishListingJob::class);
-});
+}
 
-it('sends a listing payload', function () {
+public function test_sends_a_listing_payload(): void
+{
     Http::fake([
         'api.example.com/*' => Http::response(['id' => 'LST-1'], 200),
     ]);
@@ -176,15 +194,16 @@ it('sends a listing payload', function () {
     // call the client...
 
     Http::assertSentCount(1);
-});
+}
 
-it('stores an uploaded csv', function () {
+public function test_stores_an_uploaded_csv(): void
+{
     Storage::fake('local');
 
     // upload...
 
     Storage::disk('local')->assertExists('imports/products.csv');
-});
+}
 ```
 
 Fakes keep tests fast and offline.
@@ -196,7 +215,10 @@ Fakes keep tests fast and offline.
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
-uses(RefreshDatabase::class);
+final class ProductManagementTest extends TestCase
+{
+    use RefreshDatabase;
+}
 ```
 
 Create only the records the test needs. Use factory states:
@@ -206,6 +228,8 @@ Create only the records the test needs. Use factory states:
 
 Product::factory()->blocked()->create();
 ```
+
+In this course app, `ProductFactory` keeps `category_id` on the same tenant as `tenant_id`, and `blocked()` marks the product blocked.
 
 ## 7. Debugging process
 
@@ -243,6 +267,8 @@ Priority list for this course app:
 7. Listing failure and retry
 8. Livewire search and save
 
+Open `tests/Feature/CoursePagesTest.php`, `tests/Feature/CourseLabFlowsTest.php`, and `tests/Feature/VoltLabsTest.php` to see these ideas in this repo.
+
 ## Common mistakes
 
 1. Testing only the happy path
@@ -258,10 +284,11 @@ Priority list for this course app:
 3. Write a tenant isolation test.
 4. Write a Volt test for search.
 5. Fake the queue and assert `PublishListingJob` is dispatched.
+6. Run `php artisan test` in this course app and read one failing assertion if you break it on purpose.
 
 ## Recap
 
-- Pest tests protect the flows that matter.
+- Feature tests protect the flows that matter.
 - Test isolation, authorization, and failure paths.
 - Fake jobs, HTTP, and storage.
 - Debug by reproducing, then lock the fix with a test.
@@ -285,6 +312,6 @@ Build a mini multi-tenant product syndication app that uses every module:
 - CSV staging import on a queue
 - Pricing and block rules
 - One channel client with payload, status, and retry
-- Pest tests for the critical paths
+- Feature tests for the critical paths
 
 When the capstone works, you can read a production Laravel SaaS codebase and know where each piece belongs.

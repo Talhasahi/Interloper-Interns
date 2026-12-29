@@ -90,6 +90,8 @@ In production, a process manager keeps workers alive. Laravel Horizon is the usu
 
 During local work, if jobs “do nothing,” the worker is usually not running.
 
+> **Project lab boundary:** The listing board calls `PublishDemoListingJob::dispatchSync()`, so it completes the job in the current request and can show the result immediately. This is deliberate for a self-contained lab; it does not demonstrate a background worker. To try actual queueing, use `dispatch()` as shown above, configure a queue connection, and run `php artisan queue:work` in a separate terminal.
+
 ## 3. Failed jobs and retries
 
 If `handle()` throws, Laravel retries until `$tries` is exhausted, then stores the job in `failed_jobs`.

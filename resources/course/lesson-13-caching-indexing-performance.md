@@ -12,6 +12,8 @@ Make list pages and lookups fast with indexes, eager loading, pagination, and Re
 
 A catalog with 50 products feels fine. A catalog with 500,000 products exposes every missing index and every N+1 query.
 
+> **Companion app:** This course app uses the database cache and queue drivers so it can run without Redis. The catalog lab is search-only. Use the lesson for indexes, eager loading, and `Cache::remember()` in a Redis-backed app.
+
 ## 1. Measure before you guess
 
 Log queries in a local service provider:

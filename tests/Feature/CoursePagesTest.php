@@ -24,7 +24,8 @@ final class CoursePagesTest extends TestCase
             ->assertSee('PHP 8 fundamentals and modern syntax')
             ->assertSee('Laravel Volt basics')
             ->assertSee('Module 1 — Foundations')
-            ->assertSee('Module 7 — Laravel Volt');
+            ->assertSee('Module 7 — Laravel Volt')
+            ->assertSee('Open all labs');
     }
 
     public function test_lesson_page_renders_markdown_and_lab(): void

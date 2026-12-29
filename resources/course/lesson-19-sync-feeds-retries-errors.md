@@ -161,17 +161,43 @@ Poll job:
 ```php
 <?php
 
-$status = $client->feedStatus($feed->feed_id);
+declare(strict_types=1);
 
-$feed->update([
-    'status' => $status['state'],
-    'success_count' => $status['success_count'],
-    'error_count' => $status['error_count'],
-    'errors' => $status['errors'],
-]);
+namespace App\Jobs;
 
-if ($status['state'] === 'processing') {
-    self::dispatch($this->tenantId, $feed->id)->delay(now()->addMinutes(2));
+use App\Models\MarketplaceFeed;
+use App\Services\MarketplaceFeedClient;
+use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Foundation\Queue\Queueable;
+
+final class PollMarketplaceFeedJob implements ShouldQueue
+{
+    use Queueable;
+
+    public function __construct(
+        public int $tenantId,
+        public int $feedId,
+    ) {}
+
+    public function handle(MarketplaceFeedClient $client): void
+    {
+        $feed = MarketplaceFeed::query()
+            ->where('tenant_id', $this->tenantId)
+            ->findOrFail($this->feedId);
+
+        $status = $client->feedStatus($feed->feed_id);
+
+        $feed->update([
+            'status' => $status['state'],
+            'success_count' => $status['success_count'],
+            'error_count' => $status['error_count'],
+            'errors' => $status['errors'],
+        ]);
+
+        if ($status['state'] === 'processing') {
+            self::dispatch($this->tenantId, $feed->id)->delay(now()->addMinutes(2));
+        }
+    }
 }
 ```
 
@@ -266,4 +292,4 @@ Connect one fake or sandbox channel:
 
 ## Next
 
-Lesson 20: Testing with Pest, Livewire tests, and debugging.
+Lesson 20: Testing, Livewire tests, and debugging.

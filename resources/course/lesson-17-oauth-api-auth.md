@@ -93,36 +93,48 @@ final class MarketplaceConnectController extends Controller
 ```php
 <?php
 
-public function callback(Request $request): RedirectResponse
+declare(strict_types=1);
+
+namespace App\Http\Controllers;
+
+use App\Models\MarketplaceApiSetting;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Http;
+
+final class MarketplaceOAuthController extends Controller
 {
-    abort_unless(
-        hash_equals((string) session('oauth_state'), (string) $request->query('state')),
-        403,
-    );
+    public function callback(Request $request): RedirectResponse
+    {
+        abort_unless(
+            hash_equals((string) session('oauth_state'), (string) $request->query('state')),
+            403,
+        );
 
-    $response = Http::asForm()->post('https://auth.example.com/oauth/token', [
-        'grant_type' => 'authorization_code',
-        'code' => $request->query('code'),
-        'redirect_uri' => route('marketplace.callback'),
-        'client_id' => config('services.marketplace.client_id'),
-        'client_secret' => config('services.marketplace.client_secret'),
-    ])->throw();
+        $response = Http::asForm()->post('https://auth.example.com/oauth/token', [
+            'grant_type' => 'authorization_code',
+            'code' => $request->query('code'),
+            'redirect_uri' => route('marketplace.callback'),
+            'client_id' => config('services.marketplace.client_id'),
+            'client_secret' => config('services.marketplace.client_secret'),
+        ])->throw();
 
-    MarketplaceApiSetting::query()->updateOrCreate(
-        [
-            'tenant_id' => $request->user()->tenant_id,
-            'provider' => 'example',
-        ],
-        [
-            'access_token' => $response->json('access_token'),
-            'refresh_token' => $response->json('refresh_token'),
-            'expires_at' => now()->addSeconds((int) $response->json('expires_in')),
-        ],
-    );
+        MarketplaceApiSetting::query()->updateOrCreate(
+            [
+                'tenant_id' => $request->user()->tenant_id,
+                'provider' => 'example',
+            ],
+            [
+                'access_token' => $response->json('access_token'),
+                'refresh_token' => $response->json('refresh_token'),
+                'expires_at' => now()->addSeconds((int) $response->json('expires_in')),
+            ],
+        );
 
-    return redirect()
-        ->route('settings.api')
-        ->with('status', 'Marketplace connected.');
+        return redirect()
+            ->route('settings.api')
+            ->with('status', 'Marketplace connected.');
+    }
 }
 ```
 

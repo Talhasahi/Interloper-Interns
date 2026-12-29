@@ -1,4 +1,4 @@
-# Lesson 8: Livewire 3 and Volt Single-File Components
+# Lesson 8: Livewire and Volt Single-File Components
 
 **Module:** 2 — Auth, UI, and Interactivity  
 **Level:** Intermediate  
@@ -6,7 +6,9 @@
 
 ## Goal
 
-Build interactive pages without writing a separate JavaScript app. Use Livewire 3 and class-based Volt components.
+Build interactive pages without writing a separate JavaScript app. Use Livewire and class-based Volt components.
+
+> **Companion app:** The lessons follow Livewire 3 binding rules, which still apply here. This course app currently runs Livewire 4. If a generated file looks slightly different, keep the same ideas: server state, validation, and one root element.
 
 ## Why this lesson matters
 
@@ -93,9 +95,9 @@ use Livewire\Volt\Volt;
 Volt::route('/products', 'pages.products.index')->name('products.index');
 ```
 
-## 3. Livewire 3 binding rules
+## 3. Livewire binding rules
 
-In Livewire 3, `wire:model` is deferred by default. Use `wire:model.live` when the server should update immediately.
+In Livewire 3 and Livewire 4, `wire:model` is deferred by default. Use `wire:model.live` when the server should update immediately.
 
 ```blade
 <input wire:model="title">

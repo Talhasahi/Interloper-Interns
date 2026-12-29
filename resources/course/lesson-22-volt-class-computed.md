@@ -70,7 +70,7 @@ Computed data is useful when:
 >
 ```
 
-- `wire:model` waits until the next action in Livewire 3.
+- `wire:model` waits until the next action.
 - `wire:model.live` updates immediately.
 - `debounce.300ms` waits until typing pauses.
 

@@ -76,6 +76,7 @@ declare(strict_types=1);
 namespace App\Actions;
 
 use Illuminate\Support\Facades\Storage;
+use RuntimeException;
 
 final class ReadCsvAction
 {
@@ -215,7 +216,10 @@ foreach ($stagingRows as $stagingRow) {
     }
 
     Product::query()->updateOrCreate(
-        ['sku' => $stagingRow->sku],
+        [
+            'tenant_id' => $stagingRow->tenant_id,
+            'sku' => $stagingRow->sku,
+        ],
         $validator->validated(),
     );
 

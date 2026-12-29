@@ -56,6 +56,7 @@ The layout must print the page content:
 <html lang="en">
 <head>
     <title>{{ $title ?? 'Volt Lab' }}</title>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
     @livewireStyles
 </head>
 <body>

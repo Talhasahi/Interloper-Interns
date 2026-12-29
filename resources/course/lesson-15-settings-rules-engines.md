@@ -172,7 +172,7 @@ When several rules exist, define order:
 <?php
 
 if ($product->blockExclusion()->exists()) {
-    return null;
+    return null; // blockExclusion() is a hasOne/hasMany relationship you define on Product
 }
 ```
 

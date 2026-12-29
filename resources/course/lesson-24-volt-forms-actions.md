@@ -19,7 +19,7 @@ Volt pages are full of forms: login, product create, settings, block rules. The 
 <input wire:model="title" placeholder="Title">
 ```
 
-In Livewire 3, `wire:model` is deferred. The server receives the values when the form is submitted.
+`wire:model` is deferred. The server receives the values when the form is submitted.
 
 ## 2. Submit an action
 

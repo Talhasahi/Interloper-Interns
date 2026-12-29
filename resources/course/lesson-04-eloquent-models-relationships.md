@@ -209,13 +209,17 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
-public function marketplaces(): BelongsToMany
+final class Product extends Model
 {
-    return $this->belongsToMany(Marketplace::class, 'marketplace_products')
-        ->withPivot(['status', 'listing_id'])
-        ->withTimestamps();
+    public function marketplaces(): BelongsToMany
+    {
+        return $this->belongsToMany(Marketplace::class, 'marketplace_products')
+            ->withPivot(['status', 'listing_id'])
+            ->withTimestamps();
+    }
 }
 ```
 

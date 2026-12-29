@@ -56,8 +56,11 @@
                             <div class="rounded-lg border border-slate-800 p-2">
                                 <p class="px-2 pb-1 text-xs font-semibold uppercase tracking-wider text-slate-500">{{ $module['title'] }}</p>
                                 @foreach ($module['lessons'] as $item)
-                                    <a href="{{ route('lessons.show', $item['slug']) }}" class="block rounded px-2 py-1 text-sm text-slate-300">
+                                    <a href="{{ route('lessons.show', $item['slug']) }}" class="block rounded px-2 py-1 text-sm {{ ($lesson['slug'] ?? null) === $item['slug'] ? 'bg-sky-500/20 text-white' : 'text-slate-300' }}">
                                         {{ $item['number'] }}. {{ $item['title'] }}
+                                        @if (! empty($completed[$item['slug']]))
+                                            <span class="text-emerald-400">✓</span>
+                                        @endif
                                     </a>
                                 @endforeach
                             </div>

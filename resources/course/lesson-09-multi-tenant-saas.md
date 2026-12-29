@@ -26,6 +26,8 @@ Common models:
 
 This course uses **single database, multiple tenants**. It is the most common Laravel SaaS pattern.
 
+> **Project lab boundary:** The tenant switcher in this course app stores the selected tenant ID in the session so you can observe query scoping. There is no login or per-user authorization in this demo. It demonstrates the shape of tenant-aware queries; it does not provide secure tenant isolation for real customers. In a real app, derive the tenant from the authenticated user's authorized membership, then enforce that scope on every read and write.
+
 ## 2. Core tables
 
 ```php
@@ -250,7 +252,7 @@ $table->unique(['tenant_id', 'sku']);
 2. Add `TenantScope` and `BelongsToTenant`.
 3. Log in as tenant A and confirm tenant B products are hidden.
 4. Try to open tenant B’s product URL and confirm 404.
-5. Write a Pest test that proves isolation.
+5. Write a feature test that proves isolation.
 
 ## Recap
 

@@ -237,4 +237,4 @@ Prefer components for navbars, tables, and form fields.
 
 ## Next
 
-Lesson 8: Livewire 3 and Volt single-file components.
+Lesson 8: Livewire and Volt single-file components.

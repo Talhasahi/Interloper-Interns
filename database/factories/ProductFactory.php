@@ -20,7 +20,9 @@ final class ProductFactory extends Factory
 
         return [
             'tenant_id' => Tenant::factory(),
-            'category_id' => Category::factory(),
+            'category_id' => fn (array $attributes): int => Category::factory()->create([
+                'tenant_id' => $attributes['tenant_id'],
+            ])->id,
             'sku' => strtoupper(fake()->unique()->bothify('SKU-####')),
             'title' => fake()->words(3, true),
             'cost' => $cost,
@@ -30,5 +32,13 @@ final class ProductFactory extends Factory
             'is_blocked' => false,
             'block_reason' => null,
         ];
+    }
+
+    public function blocked(): static
+    {
+        return $this->state(fn (): array => [
+            'is_blocked' => true,
+            'block_reason' => 'Blocked by course factory.',
+        ]);
     }
 }

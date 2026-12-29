@@ -61,6 +61,9 @@ new class extends Component
                     @if ($listing?->last_error)
                         <p class="text-xs text-rose-400">{{ $listing->last_error }}</p>
                     @endif
+                    @if (is_array($listing?->payload))
+                        <pre class="mt-2 overflow-x-auto rounded-lg bg-slate-900 p-2 text-xs text-slate-300">{{ json_encode($listing->payload, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) }}</pre>
+                    @endif
                 </div>
                 <button wire:click="publish({{ $product->id }})" class="rounded-lg bg-sky-500 px-3 py-1.5 text-xs font-semibold text-white">Publish</button>
             </div>

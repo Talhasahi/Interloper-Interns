@@ -12,12 +12,15 @@ Call external HTTP APIs from Laravel, expose your own JSON endpoints, and receiv
 
 Marketplace and catalog systems talk over HTTP. Your app must send clean requests, handle failures, and accept incoming events without trusting them blindly.
 
+> **Companion app:** This course app has no `routes/api.php` and no Sanctum. The listing board stores a demo payload so you can see the JSON shape. Build real API routes in a Laravel app that has API routing enabled.
+
 ## 1. Laravel HTTP client
 
 ```php
 <?php
 
 use Illuminate\Support\Facades\Http;
+use RuntimeException;
 
 $response = Http::timeout(15)
     ->acceptJson()
@@ -51,6 +54,8 @@ Always set a timeout. A hung API should not hang your worker forever.
 ```php
 <?php
 
+use RuntimeException;
+
 if ($response->status() === 429) {
     throw new RuntimeException('Rate limited. Retry later.');
 }
@@ -66,7 +71,7 @@ Log the status and a safe subset of the body. Do not log access tokens.
 
 ## 3. Your own API routes
 
-`routes/api.php`:
+In Laravel 12, API routes usually live in `routes/api.php`. Enable them with `php artisan install:api` if the file is missing. Sanctum is the usual token guard for first-party and mobile clients.
 
 ```php
 <?php
@@ -159,7 +164,7 @@ final class MarketplaceWebhookController extends Controller
             abort(401, 'Invalid signature.');
         }
 
-        ProcessMarketplaceWebhookJob::dispatch($request->all());
+        ProcessMarketplaceWebhookJob::dispatch($request->all()); // queue a job class you create with make:job
 
         return response()->noContent();
     }

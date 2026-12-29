@@ -12,6 +12,8 @@ Design tables that match the domain, write safe migrations, and use indexes, for
 
 Application bugs can be patched. Bad schema follows you for years. Marketplace and SaaS apps store products, tenants, settings, and sync status. Those tables must be explicit.
 
+> **Project database:** The companion app uses SQLite for easy local setup. This lesson's later connection and JSON examples are PostgreSQL-specific. The migration and schema ideas are shared, but database-specific behavior can differ; keep the app on SQLite unless you intentionally configure PostgreSQL.
+
 ## 1. What a migration is
 
 A migration is a versioned PHP file that changes the database.

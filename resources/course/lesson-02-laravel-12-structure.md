@@ -8,6 +8,8 @@
 
 Know where code lives in a Laravel 12 app, how a request becomes a response, and how to create files with Artisan.
 
+> **Companion app:** This course app currently runs Laravel 13. The folder layout is the same as Laravel 12. If a generated file or command flag differs, trust the app you have open and keep the lesson ideas.
+
 ## Why this lesson matters
 
 Laravel apps fail in two ways: wrong logic, or code in the wrong place. If you know the structure, you can find any feature quickly.
@@ -40,7 +42,7 @@ saas-lab/
 ├── resources/views/          Blade and Livewire views
 ├── routes/web.php            Browser routes
 ├── routes/console.php        Scheduled commands
-├── tests/                    Pest tests
+├── tests/                    Feature and unit tests
 └── .env                      Local secrets and environment
 ```
 
@@ -62,12 +64,9 @@ APP_ENV=local
 APP_DEBUG=true
 APP_URL=http://127.0.0.1:8000
 
-DB_CONNECTION=pgsql
-DB_HOST=127.0.0.1
-DB_PORT=5432
-DB_DATABASE=saas_lab
-DB_USERNAME=postgres
-DB_PASSWORD=secret
+DB_CONNECTION=sqlite
+# This companion app uses SQLite. A PostgreSQL app would set DB_CONNECTION=pgsql
+# plus host, port, database, username, and password.
 ```
 
 `config/app.php` reads those values:
@@ -113,15 +112,17 @@ Always create Laravel files with Artisan:
 php artisan make:controller ProductController --no-interaction
 php artisan make:model Product -mf --no-interaction
 php artisan make:class Actions/CreateProductAction --no-interaction
-php artisan make:test ProductTest --pest --no-interaction
+php artisan make:test ProductTest --phpunit --no-interaction
 ```
 
 Useful flags:
 
 - `-m` migration
 - `-f` factory
-- `--pest` Pest test
+- `--phpunit` PHPUnit test
 - `--no-interaction` no prompts
+
+Many Laravel teams also use Pest (`--pest`). This companion app uses PHPUnit class tests.
 
 List commands when unsure:
 

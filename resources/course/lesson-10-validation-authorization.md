@@ -12,6 +12,8 @@ Validate incoming data with clear rules and custom messages, then authorize the 
 
 Users send bad data. Attackers send hostile data. Validation keeps the database clean. Authorization keeps the wrong user from changing records they can see.
 
+> **Project lab boundary:** The validation form on this lesson checks SKU, title, price, quantity, and tenant category. It does not log a user in or run a policy. Read the authorization sections, then apply them in an app that has users.
+
 ## 1. Never trust request input
 
 ```php
@@ -68,6 +70,7 @@ declare(strict_types=1);
 
 namespace App\Http\Requests;
 
+use App\Models\Product;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 

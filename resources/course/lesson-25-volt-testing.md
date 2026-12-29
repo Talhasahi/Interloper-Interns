@@ -17,14 +17,23 @@ Volt pages fail in the same ways as any Livewire page: bad validation, missing t
 ```php
 <?php
 
-use Livewire\Volt\Volt;
+declare(strict_types=1);
 
-it('increments the counter', function () {
-    Volt::test('labs.volt-counter')
-        ->assertSee('Count: 0')
-        ->call('increment')
-        ->assertSee('Count: 1');
-});
+namespace Tests\Feature;
+
+use Livewire\Volt\Volt;
+use Tests\TestCase;
+
+final class VoltCounterTest extends TestCase
+{
+    public function test_increments_the_counter(): void
+    {
+        Volt::test('labs.volt-counter')
+            ->assertSee('Count: 0')
+            ->call('increment')
+            ->assertSee('Count: 1');
+    }
+}
 ```
 
 `Volt::test()` mounts the component by its dotted name.
@@ -35,18 +44,23 @@ it('increments the counter', function () {
 <?php
 
 use App\Models\Product;
+use App\Models\Tenant;
 use Livewire\Volt\Volt;
 
-it('searches the volt catalog', function () {
+public function test_searches_the_volt_catalog(): void
+{
+    $tenant = Tenant::factory()->create();
+    session(['tenant_id' => $tenant->id]);
+
     Product::factory()->create([
-        'tenant_id' => 1,
+        'tenant_id' => $tenant->id,
         'title' => 'Wireless Mouse',
     ]);
 
     Volt::test('labs.volt-catalog')
         ->set('search', 'Mouse')
         ->assertSee('Wireless Mouse');
-});
+}
 ```
 
 Form test:
@@ -54,10 +68,13 @@ Form test:
 ```php
 <?php
 
-Volt::test('labs.volt-product-form')
-    ->set('sku', '')
-    ->call('save')
-    ->assertHasErrors(['sku']);
+public function test_volt_product_form_requires_a_sku(): void
+{
+    Volt::test('labs.volt-product-form')
+        ->set('sku', '')
+        ->call('save')
+        ->assertHasErrors(['sku']);
+}
 ```
 
 ## 3. Test a Volt route
@@ -65,9 +82,12 @@ Volt::test('labs.volt-product-form')
 ```php
 <?php
 
-$this->get('/volt-lab')
-    ->assertOk()
-    ->assertSee('Volt lab');
+public function test_volt_lab_page_loads(): void
+{
+    $this->get('/volt-lab')
+        ->assertOk()
+        ->assertSee('Volt lab');
+}
 ```
 
 This proves the route, layout, and component all load.
